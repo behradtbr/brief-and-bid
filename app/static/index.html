@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A private workspace to understand job briefs, write tailored proposals, and learn from winning patterns.">
+<title>Brief &amp; Bid — Proposal workspace</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/styles.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workspace</a>
+<section id="unlock" class="unlock" aria-labelledby="unlock-title">
+ <div class="unlock-sheet"><span class="eyebrow">YOUR PRIVATE WRITING DESK</span><h1 id="unlock-title">Brief &amp; Bid<span class="accent">.</span></h1><p>Understand the brief.<br>Make a better first impression.</p>
+ <form id="login-form"><label for="access-key">Workspace access key</label><input id="access-key" name="key" type="password" autocomplete="current-password" required aria-describedby="key-help login-error"><small id="key-help">Use the key in your local .data/access-key file, or your configured ACQ_ACCESS_KEY.</small><button class="primary" type="submit">Open workspace <span aria-hidden="true">→</span></button><p id="login-error" class="error" role="alert"></p></form></div>
+</section>
+<div id="workspace" class="shell" hidden>
+ <aside class="sidebar">
+  <a class="brand" href="/">Brief &amp; Bid<span class="accent">.</span></a>
+  <div class="workspace-label">CLIENT ACQUISITION</div>
+  <nav aria-label="Workspace"><button data-view="compose" class="nav-item" aria-current="page"><span aria-hidden="true">✎</span> Proposal studio</button><button data-view="pipeline" class="nav-item"><span aria-hidden="true">≡</span> Application log</button><button data-view="patterns" class="nav-item"><span aria-hidden="true">▤</span> Winning patterns</button></nav>
+  <details class="mobile-tools"><summary>Briefs &amp; workspace</summary><button id="mobile-new" class="secondary">New brief</button><label for="mobile-jobs">Open a saved brief</label><select id="mobile-jobs"><option value="">Choose a brief…</option></select><button id="mobile-health" class="text-button">Check model connection</button><button id="mobile-lock" class="text-button">Lock workspace</button></details>
+  <div class="recent-heading"><span>RECENT BRIEFS</span><button id="new-job" class="small-button" aria-label="Start a new brief">+</button></div>
+  <div id="recent-jobs" class="recent-jobs"><p class="muted">Your saved briefs will appear here.</p></div>
+  <div class="sidebar-bottom"><span id="model-status" class="model-status">Checking local model…</span><button id="refresh-model" class="text-button">Check connection</button><button id="logout" class="text-button">Lock workspace</button></div>
+ </aside>
+ <main id="main" tabindex="-1">
+  <div class="topline"><span>YOUR WORKSPACE <span class="separator">/</span> <span id="breadcrumb">Proposal studio</span></span><span class="private-label">Private · local inference</span></div>
+  <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+  <section id="compose-view" aria-labelledby="studio-title">
+   <header class="page-heading"><div><span class="eyebrow">FROM OPPORTUNITY TO CONVERSATION</span><h1 id="studio-title">A thoughtful pitch starts here.</h1><p>Find the real problem. Write to the person behind it.</p></div><button id="example" class="secondary">Try an example brief</button></header>
+   <div class="composer-grid">
+    <div class="brief-column">
+     <section class="panel" aria-labelledby="brief-title"><div class="panel-heading"><h2 id="brief-title"><span class="step">01</span> The opportunity</h2><span id="brief-state" class="tag">New brief</span></div>
+      <form id="brief-form">
+       <label for="job-title">Job title</label><input id="job-title" name="title" placeholder="e.g. Fix a slow Shopify storefront" minlength="3" maxlength="180" required>
+       <label for="platform">Source</label><select id="platform" name="platform"><option>Other</option><option>Upwork</option><option>Freelancer</option><option>Direct</option></select>
+       <div class="label-row"><label for="job-text">Full job brief</label><span id="char-count" class="muted">0 / 12,000</span></div><textarea id="job-text" name="text" class="job-text" placeholder="Paste the client's job post, including requirements and budget…" minlength="40" maxlength="12000" required aria-describedby="brief-help"></textarea><small id="brief-help">Include the original details. Specific inputs make stronger proposals.</small>
+       <button id="analyze" class="primary full" type="submit">Analyze opportunity <span aria-hidden="true">→</span></button>
+      </form>
+     </section>
+     <section id="analysis-section" class="analysis-section" aria-labelledby="analysis-title" hidden><div class="section-heading"><h2 id="analysis-title">Read between the lines</h2><span class="tag">Source grounded</span></div><div id="analysis-content"></div></section>
+    </div>
+    <div class="draft-column">
+     <section class="panel settings" aria-labelledby="settings-title"><div class="panel-heading"><h2 id="settings-title"><span class="step">02</span> Your approach</h2></div><form id="generate-form"><div class="setting-grid"><div><label for="tone">Tone</label><select id="tone" name="tone"><option value="direct">Direct &amp; practical</option><option value="warm">Warm &amp; approachable</option><option value="consultative">Consultative</option></select></div><div><label for="niche">Niche</label><input id="niche" name="niche" placeholder="e.g. E-commerce" minlength="2" maxlength="80" required></div><div><label for="service">Service</label><input id="service" name="service" placeholder="e.g. Web development" minlength="2" maxlength="80" required></div></div><button id="generate" type="submit" class="primary full" disabled>Write my proposal <span aria-hidden="true">↗</span></button><small id="generate-help">Analyze a brief to unlock proposal generation.</small></form></section>
+     <section class="proposal-sheet" aria-labelledby="draft-title"><div class="panel-heading"><div><span class="eyebrow">A CLEAR IDEA. THREE PARTS.</span><h2 id="draft-title">Your next conversation</h2></div><span id="word-count" class="tag">35–150 words</span></div>
+      <div id="draft-empty" class="draft-empty"><div class="paper-mark" aria-hidden="true">“</div><h3>Make it about their problem.</h3><p>Your tailored draft will appear here after analysis. Review it, make it yours, then take it to the client.</p><ol class="structure-preview"><li><strong>The hook</strong><span>Show you understand.</span></li><li><strong>The solution</strong><span>Connect approach to outcomes.</span></li><li><strong>The question</strong><span>Start a useful conversation.</span></li></ol></div>
+      <form id="draft-form" hidden><div class="proposal-part"><label for="hook"><span>01</span> Hook</label><textarea id="hook" name="hook" rows="3" required maxlength="400"></textarea></div><div class="proposal-part"><label for="solution"><span>02</span> Solution &amp; outcomes</label><textarea id="solution" name="solution" rows="5" required maxlength="1000"></textarea></div><div class="proposal-part"><label for="cta"><span>03</span> One good question</label><textarea id="cta" name="cta" rows="2" required maxlength="180"></textarea></div><div id="draft-error" class="error" role="alert"></div><div class="draft-actions"><button class="primary" id="save-edit" type="submit">Save revision</button><button class="secondary" id="copy" type="button">Copy proposal</button><button class="text-button" id="export" type="button">Export .txt</button></div><p id="provenance" class="provenance"></p><div class="outcome-row"><span id="draft-status" class="tag">Draft</span><button id="next-outcome" type="button" class="secondary">Mark as sent</button></div><p class="muted small">You submit proposals yourself. Record outcomes here after they happen.</p><button id="save-winner" type="button" class="text-button" hidden>Save a winning pattern →</button></form>
+      <div id="busy" class="busy" role="status" hidden><span class="busy-dot" aria-hidden="true"></span><span id="busy-text">Reading the brief…</span><button id="cancel" class="text-button" type="button">Cancel</button></div>
+     </section>
+    </div>
+   </div>
+  </section>
+  <section id="pipeline-view" aria-labelledby="pipeline-title" hidden><header class="page-heading"><div><span class="eyebrow">FOLLOW THE CONVERSATION</span><h1 id="pipeline-title">Application log</h1><p>Real outcomes, recorded by you.</p></div><button id="pipeline-refresh" class="secondary">Refresh</button></header><div id="stats" class="stats"></div><div class="filter-bar"><label for="status-filter">Show proposals</label><select id="status-filter"><option value="all">All outcomes</option><option value="draft">Draft</option><option value="sent">Sent</option><option value="responded">Responded</option><option value="won">Won</option></select></div><div id="pipeline-list" class="list-panel"></div></section>
+  <section id="patterns-view" aria-labelledby="patterns-title" hidden><header class="page-heading"><div><span class="eyebrow">KEEP WHAT WORKS</span><h1 id="patterns-title">Winning patterns</h1><p>Reuse the structure. Make every proposal specific.</p></div><button id="add-pattern" class="primary">Add a winning pattern</button></header><p class="intro-note">Patterns are matched by niche and service, then ranked against the job. Save a structure with variables, rather than another client's claims.</p><div id="pattern-list" class="pattern-grid"></div></section>
+ </main>
+</div>
+<dialog id="pattern-dialog" aria-labelledby="pattern-dialog-title"><form id="pattern-form"><div class="panel-heading"><h2 id="pattern-dialog-title">Keep a winning structure</h2><button type="button" id="close-pattern" class="small-button" aria-label="Close pattern dialog">×</button></div><label for="pattern-name">Pattern name</label><input id="pattern-name" name="name" required minlength="3" maxlength="100" placeholder="Problem-first storefront pitch"><div class="two-fields"><div><label for="pattern-niche">Niche</label><input id="pattern-niche" name="niche" minlength="2" maxlength="80" required></div><div><label for="pattern-service">Service</label><input id="pattern-service" name="service" minlength="2" maxlength="80" required></div></div><label for="pattern-template">Reusable structure</label><textarea id="pattern-template" name="template" rows="5" required minlength="30" maxlength="1500" aria-describedby="pattern-help" placeholder="Hook: name {problem}. Solution: connect {requirement} to {outcome}. CTA: ask {question}."></textarea><small id="pattern-help">Allowed variables: {problem}, {requirement}, {outcome}, {question}. Use at least one.</small><label class="checkbox"><input id="pattern-confirm" type="checkbox" required> I confirm this structure comes from a winning proposal.</label><p id="pattern-error" class="error" role="alert"></p><button type="submit" class="primary full">Save pattern</button></form></dialog>
+</body></html>
